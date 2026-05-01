@@ -1,0 +1,16 @@
+/* Solo haz blanco lo que esté fuera del contenedor de películas */
+body {
+    background-image: url('/tu-fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.main-container {
+    background-color: rgba(255, 255, 255, 0.85); /* El fondo translúcido */
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+

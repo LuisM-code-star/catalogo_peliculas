@@ -1,0 +1,72 @@
+<div class="main-container bg-white bg-opacity-75 shadow-lg min-vh-100 p-4 mt-4 rounded">
+  
+  <header class="text-center p-3 border-bottom mb-5">
+    <h1 class="display-5 fw-bold text-dark">
+      {{ esEdicion ? 'Editar Película' : 'Agregar nueva película' }}
+    </h1>
+    <p class="text-muted">Completa los campos para actualizar la base de datos</p>
+  </header>
+
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-5 bg-white"> <form (ngSubmit)="guardar()" #movieForm="ngForm">
+            
+            <div class="mb-4">
+              <label class="form-label fw-bold text-dark">Título de la película</label>
+              <input type="text" name="title" class="form-control" 
+                     placeholder="Ej. El Padrino" [(ngModel)]="pelicula.title" required>
+            </div>
+
+            <br>
+
+            <div class="mb-4">
+              <label class="form-label fw-bold text-dark">Sinopsis</label>
+              <textarea name="synopsis" class="form-control" rows="4" 
+                        [(ngModel)]="pelicula.synopsis" required></textarea>
+            </div>
+
+            <br>
+
+            <div class="row mb-4">
+              <div class="col-md-6 mb-3 mb-md-0">
+                <label class="form-label fw-bold text-dark">Año</label>
+                <input type="number" name="year" class="form-control" 
+                       [(ngModel)]="pelicula.year" required>
+              </div>
+
+               <br>
+
+              <div class="col-md-6">
+                <label class="form-label fw-bold text-dark">URL Portada</label>
+                <input type="url" name="cover" class="form-control" 
+                       [(ngModel)]="pelicula.cover" required>
+              </div>
+            </div>
+
+            <br>
+
+            <div class="text-center my-4" *ngIf="pelicula.cover">
+              <img [src]="pelicula.cover" class="rounded shadow-sm" style="max-height: 150px;">
+            </div>
+
+
+
+             <div class="botones-acciones-contenedor">
+          <!-- <div class="d-flex justify-content-center gap-4 mt-5"> -->
+  <button type="button" class="btn-cancelar" routerLink="/">
+    Cancelar
+  </button>
+
+  <button type="submit" class="btn-agregar" [disabled]="!movieForm.valid">
+    {{ esEdicion ? 'Guardar Cambios' : 'Confirmar Registro' }}
+  </button>
+<!-- </div> -->
+        </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

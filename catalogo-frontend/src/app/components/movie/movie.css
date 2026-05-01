@@ -1,0 +1,100 @@
+/* Espaciado interno de los cuadros de texto */
+.form-control {
+    padding: 12px 15px !important;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.form-control:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.15);
+}
+
+.form-label {
+    margin-bottom: 8px;
+    display: block;
+}
+
+
+.botones-acciones-contenedor {
+    display: flex;
+    justify-content: left; /* Centra los botones */
+    gap: 30px;               /* ESPACIO REAL ENTRE BOTONES */
+    padding: 15px;           /* ESPACIO HACIA ADENTRO */
+    margin-top: auto;        /* Empuja hacia abajo */
+}
+
+/* BASE COMÚN PARA AMBOS BOTONES */
+.btn-agregar {
+ color: white !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    min-width: 90px;
+    text-align: center;
+    border: none;
+}
+
+
+.btn-cancelar {
+ color: white !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    min-width: 90px;
+    text-align: center;
+    border: none;
+}
+
+
+
+/* .btn-editar {
+    background-color: #0d6efd !important;
+    color: white !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    min-width: 90px;
+    text-align: center;
+    border: none;
+}
+
+.btn-eliminar {
+    background-color: #dc3545 !important;
+    color: white !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    min-width: 90px;
+    text-align: center;
+    border: none;
+} */
+
+/* BOTÓN VERDE (CONFIRMAR) */
+.btn-agregar {
+    background-color: #28a745 !important;
+    color: white !important;
+}
+
+.btn-agregar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background-color: #218838 !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* BOTÓN ROJO (CANCELAR) */
+.btn-cancelar {
+    background-color: #dc3545 !important;
+    color: white !important;
+}
+
+.btn-cancelar:hover {
+    transform: translateY(-2px);
+    background-color: #c82333 !important;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Estado deshabilitado */
+.btn-agregar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}

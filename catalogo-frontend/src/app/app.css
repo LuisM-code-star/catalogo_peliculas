@@ -1,0 +1,22 @@
+/* --- NAVEGACIÓN --- */
+/* Asegura la alineación horizontal perfecta */
+.navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+}
+
+.custom-link {
+    color: white !important;
+    font-weight: bold;
+    padding: 8px 20px !important;
+    text-decoration: none !important;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+/* El botón activo mantendrá el color verde que ya configuramos */
+.custom-link.active {
+    background-color: #28a745 !important;
+    color: white !important;
+}

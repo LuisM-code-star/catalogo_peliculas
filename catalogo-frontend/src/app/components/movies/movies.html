@@ -1,0 +1,41 @@
+<div class="main-container bg-white bg-opacity-75 shadow-lg min-vh-100 p-4 mt-4 rounded">
+  <header class="d-flex align-items-center p-3 border-bottom mb-4 position-relative" style="min-height: 150px;">
+    <div class="position-absolute start-0 ps-4">
+      <img src="/logo-catalogo.jpg" alt="Logo" class="img-fluid" style="max-height: 120px; width: auto;">
+    </div>
+    <div class="w-100 text-center">
+      <h1 class="display-5 fw-bold mb-0 text-dark">Nuestro catálogo de películas</h1>
+      <a routerLink="/nuevo" class="btn-agregar mt-3">
+        + Agregar Película
+      </a>
+    </div>
+  </header>
+
+  <br><br>
+
+  <div class="peliculas-grid">
+    <div class="pelicula-item" *ngFor="let pelicula of listaPeliculas">
+      <div class="pelicula-card">
+        <img [src]="pelicula.cover" [alt]="pelicula.title" class="pelicula-img">
+        
+        <div class="pelicula-info">
+          <h3 class="fw-bold">{{ pelicula.title }}</h3>
+          <p class="pelicula-año">Año: {{ pelicula.year }}</p>
+          <p class="pelicula-sinopsis">{{ pelicula.synopsis }}</p>
+        </div>
+
+        <div class="botones-acciones-contenedor">
+          <a [routerLink]="['/editar', pelicula.id]" class="btn-editar">Editar</a>
+          <button (click)="eliminar(pelicula.id)" class="btn-eliminar">Eliminar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-5 mt-5 border-top text-center text-dark">
+    <p class="mb-1"><strong>Materia:</strong> Conceptualización de servicios en la nube</p>
+    <p class="mb-1"><strong>Nombre:</strong> Luis Fernando Moreno López</p>
+    <p class="mb-1"><strong>Código de estudiante:</strong> 224065863</p>
+    <p><strong>Contacto:</strong> <a href="mailto:luis.moreno24a@udgvirtual.udg.mx" class="fw-bold text-primary">luis.moreno24a@udgvirtual.udg.mx</a></p>
+  </footer>
+</div>
